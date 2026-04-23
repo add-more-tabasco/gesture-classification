@@ -1,64 +1,152 @@
 # Gesture Classification Web App
-**Browsers Supported:** Chrome, Safari.
 
-Note : Model download does not work in Firefox.
+A browser-based machine learning application that uses TensorFlow.js to classify hand gestures from webcam input using transfer learning with MobileNet.
 
-## Overview
-This is a web app used to predict gesture from a webcam using transfer learning. We will use a pretrained truncated MobileNet model and train another model using the internal MobileNet activation to predict upto 8 different classes from the webcam defined by the user.
+## Features
 
-`index.html` can be opened directly inside a browser. No need to have a web server to run the web app.
+- **Real-time Gesture Recognition**: Classify up to 8 different gestures from webcam
+- **Transfer Learning**: Uses pretrained MobileNet model for efficient training
+- **Browser-based Training**: Train models directly in the browser
+- **Customizable Gestures**: Define your own gesture classes
+- **Model Export**: Download trained models for use in other applications
+- **No Server Required**: Runs entirely in the browser
 
-## About the Model
-To learn to classify different classes from the webcam in a reasonable amount of time, we will retrain, or fine-tune, a pretrained MobileNet model, using the internal activation (the output from an internal layer of MobileNet) as input to our new model.
+## Tech Stack
 
-To do this, we'll be having two models on the page.
+- **Framework**: TensorFlow.js
+- **Base Model**: MobileNet (transfer learning)
+- **Input**: Webcam video stream
+- **Training**: Browser-based model training
+- **Export**: Model JSON + weights + labels
 
-One model will be the pretrained MobileNet model that is truncated to output the internal activations. We'll call this the "truncated MobileNet model". This model does not get trained after being loaded into the browser.
+## Setup Instructions
 
-The second model will take as input the output of the internal activation of the truncated MobileNet model and will predict probabilities for each of the selected output classes which can be up, down, left, right, left click, right click, scroll up and scroll down. This is the model we'll actually train in the browser.
+### Prerequisites
 
-By using the internal activation of MobileNet, we can reuse the features that MobileNet has already learned to predict the 1000 classes of ImageNet with a relatively small amount of retraining.
+1. Modern web browser (Chrome or Safari recommended)
+2. Webcam access
+3. Internet connection (for loading TensorFlow.js)
 
-## Model Specifications
+### Quick Start
 
-The base model being used here is MobileNet with a width of .25 and input image size of 224 X 224. The width and the input size can be varied.
-* Width: 0.25, 0.50, 0.75 or 1.0 (default: 0.25).
-* Image size: 128, 160, 192 or 224 (default: 224).
-
-You can choose to pick an intermediate depth wise convolutional layer such as `conv_pw_13_relu` by calling `getLayer('conv_pw_13_relu')`. Try choosing another layer and see how it affects model quality! You can use model.layers to print the layers of the model.
-
-## Prerequisites
-
-* This app requires webcam.
-
-## Importing TensorFlow.js Library
+1. **Clone the repository**
+```bash
+git clone https://github.com/add-more-tabasco/gesture-classification.git
 ```
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@VERSION"> </script>
+
+2. **Open the application**
+- Simply open `index.html` in Chrome or Safari
+- No web server required
+
+3. **Grant camera permissions**
+- Allow webcam access when prompted
+
+### Safari Users
+
+Enable camera access for local files:
+- Safari > Develop > WebRTC > Allow Media Capture on Insecure Sites
+
+## How to Use
+
+1. **Collect Training Data**
+- Click on gesture icons to collect samples
+- Perform each gesture multiple times for better accuracy
+- Aim for 50-100 samples per gesture
+
+2. **Configure Training Parameters**
+- Learning rate: Start with 0.01
+- Batch size: 16-32
+- Epochs: 10-50
+- Hidden units: 100-200
+
+3. **Train the Model**
+- Click "Train" button
+- Wait for training to complete (may take several minutes)
+- Monitor training accuracy
+
+4. **Test the Model**
+- Click "Test" to try real-time gesture recognition
+- Perform gestures in front of webcam
+- See predictions in real-time
+
+5. **Export Model**
+- Click "Download" to save trained model
+- Files generated:
+  - `model.json` - Model architecture
+  - `model-weights.bin` - Trained weights
+  - `labels.txt` - Gesture class labels
+
+## Model Architecture
+
+- **Base Model**: MobileNet (width: 0.25, input: 224x224)
+- **Truncated Layer**: `conv_pw_13_relu` (internal activation)
+- **Custom Head**: Dense layers for gesture classification
+- **Output**: 8 gesture classes (configurable)
+
+## Supported Gestures
+
+Default gestures include:
+- Up
+- Down
+- Left
+- Right
+- Left Click
+- Right Click
+- Scroll Up
+- Scroll Down
+
+## Project Structure
+
 ```
-You can change the version by replacing `VERSION` with appropriate version. eg: 0.13.0.
+gesture-classification/
+├── index.html              # Main application
+├── index.js                # TensorFlow.js logic
+├── webcam.js               # Webcam handling
+├── ui.js                   # UI interactions
+├── controller_dataset.js   # Data collection
+├── style.css               # Styling
+├── assets/                 # Icons and images
+└── README.md               # This file
+```
 
-## How to use the App
+## Dependencies
 
-1. Open index.html in your browser.
+- TensorFlow.js (loaded via CDN)
+- No npm or build process required
 
-2. Collect adequate samples for each of the required gestures by clicking on their icons.
+## Browser Compatibility
 
-3. Set the parameters for training the model such as Learning rate, Batch size, Number of Epochs and Number of Hidden Units in the top sequential model.
+- ✅ Chrome (recommended)
+- ✅ Safari (with settings adjustment)
+- ❌ Firefox (model download issues)
 
-4. Click on Train button to train the model. Wait for sometime until the model is trained.
+## Future Enhancements
 
-5. Once the model is trained you can either choose to test or download the model. Upon downloading the model, totally 3 files will be generated which are weights manifest file (model.json), the binary weights file(model-weights.bin) and labels.txt for the chosen gestures.
+- [ ] Support for more gestures
+- [ ] Mobile device support
+- [ ] TensorFlow Lite conversion
+- [ ] Backend model storage
+- [ ] Multi-user model sharing
+- [ ] Advanced data augmentation
 
-## Conversion to TensorFlow Lite
-  To carry on with the conversion process to TFLite model, visit [here](../ml/README.md).
+## Use Cases
 
-## Additional instruction for Safari
-Enable Develop Menu > WebRTC > Allow Media Capture on Insecure Sites
+- Accessibility tools
+- Gaming controls
+- Presentation navigation
+- Hands-free computer control
+- Educational demonstrations
 
-# See Also
+## License
 
+This project is part of TensorFlow examples and follows the Apache 2.0 license.
 
-[Gesture ML Script](../ml/README.md)
-[Gesture Android Example](../android/README.md)
-[Gesture iOS Application](../ios/README.md)
+## Contributing
 
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## Resources
+
+- [TensorFlow.js Documentation](https://www.tensorflow.org/js)
+- [MobileNet Model](https://github.com/tensorflow/tfjs-models)
+- [Transfer Learning Guide](https://www.tensorflow.org/js/tutorials/transfer-learning)
